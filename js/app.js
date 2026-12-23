@@ -13,7 +13,9 @@ let totalScore = document.getElementById("totalScore");
 
 
 //Event Listeners
-
+roleDiceButton.addEventListener("click",  () => {
+console.log ("Clicked");
+})
 
 
 
