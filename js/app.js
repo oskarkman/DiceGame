@@ -5,6 +5,7 @@ let diceRoll = 0;
 let currentRound = 1;
 let rollCount = 0;
 let gameOver = false;
+let playerName = "";
 
 
 
