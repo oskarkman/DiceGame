@@ -4,8 +4,8 @@
 
 
 //DOM   these might be const will see
-let roleDiceButton = document.getElementById("roleDiceButton");
-let saveButton = document.getElementById("saveButton");
+let rollDiceButton = document.getElementById("rollDiceButton");
+let saveButton = document.getElementById("saveScore");
 let roundScore = document.getElementById("roundScore");
 let totalScore = document.getElementById("totalScore");
 
@@ -13,7 +13,7 @@ let totalScore = document.getElementById("totalScore");
 
 
 //Event Listeners
-roleDiceButton.addEventListener("click",  () => {
+rollDiceButton.addEventListener("click",  () => {
 console.log ("Clicked");
 })
 
