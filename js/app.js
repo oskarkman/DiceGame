@@ -8,21 +8,26 @@ let gameOver = false;
 
 
 
-//DOM   these might be const will see
-let rollDiceButton = document.getElementById("rollDiceButton");
-let saveButton = document.getElementById("saveScore");
-let roundScore = document.getElementById("roundScore");
-let totalScore = document.getElementById("totalScore");
+//DOM   jag switchade till const här Viktor
+const rollDiceButton = document.getElementById("rollDiceButton");
+const saveButton = document.getElementById("saveScore");
+const roundScoreElement = document.getElementById("roundScore");
+const totalScoreElement = document.getElementById("totalScore");
+const diceResultElement = document.getElementById("diceResult");
 
 
 
 
 //Event Listeners
-rollDiceButton.addEventListener("click",  () => {
-console.log ("Clicked");
-})
+rollDiceButton.addEventListener("click", () => {
+  diceRoll = Math.floor(Math.random() * 6) + 1;
 
+  rollCount++;
 
+  diceResultElement.textContent = "Dice roll: " + diceRoll;
+
+  console.log(diceRoll);
+});
 
 
 //Page Loads
