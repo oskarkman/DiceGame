@@ -1,5 +1,10 @@
 //Variables
-
+let roundScore = 0;
+let totalScore = 0;
+let diceRoll = 0;
+let currentRound = 1;
+let rollCount = 0;
+let gameOver = false;
 
 
 
