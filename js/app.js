@@ -6,10 +6,12 @@ let currentRound = 1;
 let rollCount = 0;
 let gameOver = false;
 let playerName = "";
+let roundsPerGame = 5;
+let roundsCompleted = 0;
 
 
 
-//DOM   jag switchade till const här Viktor
+//DOM   
 const rollDiceButton = document.getElementById("rollDiceButton");
 const saveButton = document.getElementById("saveScore");
 const roundScoreElement = document.getElementById("roundScore");
@@ -34,7 +36,10 @@ rollDiceButton.addEventListener("click", () => {
   if (diceRoll === 1) {
     roundScore = 0;
     roundScoreElement.textContent = "Round Score: " + roundScore;
-
+    roundsCompleted++;
+    if (roundsCompleted >= roundsPerGame){
+      endGame();
+    }
   } else {
     roundScore = roundScore + diceRoll;
     roundScoreElement.textContent = "Round Score: " + roundScore;
@@ -67,6 +72,11 @@ saveButton.addEventListener("click", () => {
   roundScoreElement.textContent = "Round Score: " + roundScore;
 
   currentRound++;
+
+  roundsCompleted++;
+  if (roundsCompleted >= roundsPerGame){
+    endGame();
+  }
 });
 
 
@@ -113,4 +123,9 @@ async function getScoreboard() {
   }
 }
 
+function endGame(){
+  diceResultElement.textContent = "Game Over!";
+  rollDiceButton.hidden = true;
+  saveButton.hidden = true;
+}
 
