@@ -51,7 +51,6 @@ submitButton.addEventListener("click", async () => {
 });
 
 //Page Loads
-showScoreboard();
 
 
 
@@ -72,5 +71,26 @@ async function showScoreboard() {
   });
 }
 
+
+async function getScoreboard() {
+  try {
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+      throw new Error("Could not retrieve scores.");
+    }
+
+    const scores = await response.json();
+
+    // Sort from highest to lowest.
+    scores.sort((a, b) => b.score - a.score);
+
+    return scores;
+
+  } catch (error) {
+    console.error(error.message);
+    return null;
+  }
+}
 
 
