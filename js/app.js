@@ -11,7 +11,7 @@ let roundsCompleted = 0;
 
 
 
-//DOM   
+//DOM
 const rollDiceButton = document.getElementById("rollDiceButton");
 const saveButton = document.getElementById("saveScore");
 const roundScoreElement = document.getElementById("roundScore");
@@ -56,6 +56,7 @@ submitButton.addEventListener("click", async () => {
   if (success) {
     statusText.innerText = "Score successfully submitted!";
     showScoreboard();
+    newGame();
   } else {
     statusText.innerText = "Could not submit score. Try again.";
     submitButton.disabled = false;
@@ -129,3 +130,19 @@ function endGame(){
   saveButton.hidden = true;
 }
 
+function newGame(){
+  roundScore = 0;
+  totalScore = 0;
+  diceRoll = 0;
+  currentRound = 1;
+  rollCount = 0;
+  gameOver = false;
+  roundsCompleted = 0;
+  diceResultElement.textContent = "Dice roll: -";
+  roundScoreElement.textContent = "Round Score: 0";
+  totalScoreElement.textContent = "Total Score: 0";
+  playerNameInput.value = "";
+  rollDiceButton.hidden = false;
+  saveButton.hidden = false;
+  submitButton.disabled = false;
+}
