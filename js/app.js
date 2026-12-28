@@ -31,7 +31,14 @@ rollDiceButton.addEventListener("click", () => {
 
   diceResultElement.textContent = "Dice roll: " + diceRoll;
 
-  console.log(diceRoll);
+  if (diceRoll === 1) {
+    roundScore = 0;
+    roundScoreElement.textContent = "Round Score: " + roundScore;
+
+  } else {
+    roundScore = roundScore + diceRoll;
+    roundScoreElement.textContent = "Round Score: " + roundScore;
+  }
 });
 
 
@@ -49,6 +56,19 @@ submitButton.addEventListener("click", async () => {
     submitButton.disabled = false;
   }
 });
+
+saveButton.addEventListener("click", () => {
+
+  totalScore = totalScore + roundScore;
+
+  roundScore = 0;
+
+  totalScoreElement.textContent = "Total Score: " + totalScore;
+  roundScoreElement.textContent = "Round Score: " + roundScore;
+
+  currentRound++;
+});
+
 
 //Page Loads
 
