@@ -18,6 +18,7 @@ const diceResultElement = document.getElementById("diceResult");
 const playerNameInput = document.getElementById("playerName");
 const submitButton = document.getElementById("submitScore");
 const statusText = document.getElementById("status");
+const scoreboardElement = document.getElementById("scoreboard");
 
 
 
@@ -42,6 +43,7 @@ submitButton.addEventListener("click", async () => {
 
   if (success) {
     statusText.innerText = "Score successfully submitted!";
+    showScoreboard();
   } else {
     statusText.innerText = "Could not submit score. Try again.";
     submitButton.disabled = false;
@@ -49,13 +51,26 @@ submitButton.addEventListener("click", async () => {
 });
 
 //Page Loads
-
+showScoreboard();
 
 
 
 
 // Functions
+async function showScoreboard() {
+  let scoreboardData = await getScoreboard();
 
+  scoreboardElement.innerText = "";
+
+  if (scoreboardData === null) {
+    scoreboardElement.innerText = "Could not load scoreboard.";
+    return;
+  }
+
+  scoreboardData.forEach((score) => {
+    scoreboardElement.innerText += score.name + "'s score: " + score.score + "\n";
+  });
+}
 
 
 
